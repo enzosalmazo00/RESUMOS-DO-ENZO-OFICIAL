@@ -1968,8 +1968,8 @@ var MATERIAS_S4 = [
   { key:"bioquimica_2",      label:"Bioquímica II",     emoji:"🧪", desc:"Metabolismo avançado e bioquímica clínica.",      file_p1:"bioquimica_2_p1.html",     file_p2:"bioquimica_2_p2_bilingue.html",      file_final:"bioquimica_2_final.html",      p1Ready:true, p2Ready:true, finalReady:true },
   { key:"epidemiologia",     label:"Epidemiologia",     emoji:"📊", desc:"Métodos epidemiológicos e saúde coletiva.",       file_p1:"epidemiologia_p1.html",    file_p2:"epidemiologia_p2.html",     file_final:"epidemiologia_final.html",     p1Ready:true, p2Ready:true, finalReady:false },
   { key:"nutricao",          label:"Nutrição",          emoji:"🥗", desc:"Nutrição clínica e metabolismo nutricional.",     file_p1:"nutricao_p1.html",         file_p2:"nutricao_p2.html",          file_final:"nutricao_final.html",          p1Ready:true, p2Ready:true, finalReady:false },
-  { key:"microbiologia_2",   label:"Microbiologia II",  emoji:"🦠", desc:"Virologia, micologia e microbiologia avançada.",  file_p1:"microbiologia_2_p1.html",  file_p2:"microbiologia_2_p2.html",   file_final:"microbiologia_2_final.html",   p1Ready:true, p2Ready:true, finalReady:false },
-  { key:"micro_pratica_2",   label:"Micro Prática II",  emoji:"🧫", desc:"Casos clínicos, diagnóstico e virologia prática.", file_p1:"micro_pratica_2_p1.html",  file_p2:"micro_pratica_2_p2.html",   file_final:"micro_pratica_2_final.html",   p1Ready:true, p2Ready:true, finalReady:false },
+  { key:"microbiologia_2",   label:"Microbiologia II",  emoji:"🦠", desc:"Virologia, micologia e microbiologia avançada.",  file_p1:"microbiologia_2_p1.html",  file_p2:"microbiologia_2_p2.html",   file_final:"microbiologia_2_final.html",   p1Ready:true, p2Ready:true, finalReady:true },
+  { key:"micro_pratica_2",   label:"Micro Prática II",  emoji:"🧫", desc:"Casos clínicos, diagnóstico e virologia prática.", file_p1:"micro_pratica_2_p1.html",  file_p2:"micro_pratica_2_p2.html",   file_final:"micro_pratica_2_final.html",   p1Ready:true, p2Ready:true, finalReady:true },
   { key:"eletrocardiograma", label:"Eletrocardiograma", emoji:"🫀", desc:"Interpretação de ECG na prática clínica.",        file_p1:"eletrocardiograma_p1.html", file_p2:"eletrocardiograma_p2.html", file_final:"eletrocardiograma_final.html", p1Ready:true, p2Ready:true, finalReady:false },
 ];
 
@@ -2269,7 +2269,7 @@ function colKey(materia, tipo) {
 
 function hasAccess(materia, tipo) {
   if (!profile) return false;
-  if (profile.is_admin && ["fisiologia_2_final","bioquimica_2_final","eletrocardiograma_p2"].includes(colKey(materia,tipo))) return true;
+  if (profile.is_admin && ["fisiologia_2_final","bioquimica_2_final","microbiologia_2_final","micro_pratica_2_final","eletrocardiograma_p2"].includes(colKey(materia,tipo))) return true;
   var prefix = MATERIAS_S4.includes(materia) ? "pacote_s4_" : "pacote_";
   return resolveAccessExpiry(colKey(materia,tipo),prefix+tipo) !== null;
 }
