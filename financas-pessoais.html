@@ -209,7 +209,7 @@ body{background:#101923}main{max-width:920px;margin:auto}#app{font-family:system
 #savingsChallenge [hidden]{display:none!important}#scControls{border:0;padding:0;margin:0;min-width:0}#savingsChallenge p,#scBalance{color:#c3cedb}#scSetup summary{cursor:pointer;font-weight:650;padding:10px 0}
 #scCreate{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:12px;align-items:end}#scCreate label,#scPickerLabel{display:grid;gap:5px}#scPreview{grid-column:1/-1;margin:0}#scPicker{max-width:100%;min-width:0}#scPickerLabel{min-width:0;flex:1}.sc-actions,.sc-total{display:flex;gap:12px;align-items:end;justify-content:space-between;margin:16px 0}.sc-total strong,.sc-total small{display:block}.sc-total strong{font-size:clamp(26px,5vw,40px);line-height:1.3}.sc-total b{color:#f8d479}
 #scBar{appearance:none;width:100%;height:10px;border:none;border-radius:8px;background:#344358;overflow:hidden}#scBar::-webkit-progress-bar{background:#344358}#scBar::-webkit-progress-value{background:#e5bc5b}#scBar::-moz-progress-bar{background:#e5bc5b}
-#scGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px}#scGrid button{min-height:44px;padding:4px;background:transparent;color:#f2f4f7;border:1px solid #617080;border-radius:9px;font:600 15px/1.2 Poppins,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.01em}#scGrid button:disabled{opacity:1;color:#2e2005;background:linear-gradient(135deg,#ffe89c,#dca644);border-color:#ffe19a}#scStatus:empty{display:none}
+#scGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,3.25rem),1fr));gap:4px}#scGrid button{min-width:0;min-height:36px;padding:2px;white-space:nowrap;background:transparent;color:#f2f4f7;border:1px solid #617080;border-radius:7px;font:600 clamp(12px,1.5vw,15px)/1.2 Poppins,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.01em}#scGrid button:disabled{opacity:1;color:#2e2005;background:linear-gradient(135deg,#ffe89c,#dca644);border-color:#ffe19a}#scStatus:empty{display:none}
 </style></head><body><main>
 <header><a href="admin.html">← Administrador</a><span class="eyebrow">RESUMOS DO ENZO</span><span class="badge">Área pessoal • acesso privado</span></header>
 <div id="gate" class="notice" role="status">Verificando seu acesso…</div>
@@ -226,7 +226,7 @@ body{background:#101923}main{max-width:920px;margin:auto}#app{font-family:system
 <fieldset id="scControls"><details id="scSetup" open><summary>Novo desafio</summary>
 <form id="scCreate"><label>Meta<select id="scTarget"></select></label><label>Frequência<select id="scFrequency"><option value="day">Diária</option><option value="week">Semanal</option><option value="month">Mensal</option></select></label><label>Conta de destino<input id="scBank" placeholder="Nome do banco ou conta" maxlength="100" required></label><p id="scPreview"></p><button class="primary">Iniciar desafio</button></form></details>
 <div class="sc-actions"><label id="scPickerLabel" hidden>Meus desafios<select id="scPicker"></select></label><button id="scReload" type="button">Atualizar</button></div>
-<div id="scBoard" hidden><div class="sc-total"><div><small>Acumulado</small><strong id="scAmount"></strong><span id="scBalance"></span></div><b id="scPercent"></b></div><progress id="scBar" aria-label="Progresso da meta" value="0" max="1"></progress><p id="scEstimate"></p><button id="scDraw" type="button">Sortear depósito</button><h3>Valores em reais</h3><div id="scPager" class="sc-actions" hidden><button id="scPrev" type="button">Anterior</button><span id="scPage" aria-live="polite"></span><button id="scNext" type="button">Próxima</button></div><div id="scGrid"></div></div></fieldset>
+<div id="scBoard" hidden><div class="sc-total"><div><small>Acumulado</small><strong id="scAmount"></strong><span id="scBalance"></span></div><b id="scPercent"></b></div><progress id="scBar" aria-label="Progresso da meta" value="0" max="1"></progress><p id="scEstimate"></p><button id="scDraw" type="button">Sortear depósito</button><h3>Valores em reais</h3><div id="scGrid"></div></div></fieldset>
 <p role="status" id="scStatus"></p></section><h2>Minhas conquistas</h2><p>Controle de dinheiro já separado, independente da reserva de emergência. Não movimenta sua conta bancária.</p><div id="lifeGoalSummary"></div><div id="lifeGoalCards"></div><form id="lifeGoalForm"><h3>Nova meta</h3><label>Item<input id="lifeGoalName" required maxlength="100"></label><label>Valor-alvo (R$)<input id="lifeGoalTarget" type="number" min="0.01" step="0.01" required></label><button class="primary">Criar meta</button></form></section><section class="panel hub-area" id="flex" hidden><div class="row"><h2>Gastos planejados</h2><button data-closepane>Fechar</button></div><p>Reserve um valor por categoria em até três períodos do mês. O que já foi lançado na categoria, pago ou previsto, consome a reserva do período uma única vez. Valores planejados não geram cobrança nem atraso.</p><form id="flexForm" class="market-fields"><label>Categoria<input id="flexCat" required maxlength="80" list="flexCats" value="Mercado"></label><datalist id="flexCats"></datalist><label>Período<select id="flexPeriod"><option value="1">Dias 1 a 10</option><option value="2">Dias 11 a 20</option><option value="3">Dia 21 ao fim do mês</option></select></label><label>Valor planejado (R$)<input id="flexAmount" inputmode="decimal" required placeholder="0,00"></label><button>Salvar planejamento</button></form><p class="fine">Para retirar uma reserva, salve o valor zero.</p><div id="flexRows"></div></section><section class="panel hub-area" id="market" hidden><div class="row"><h2>Lista de compras e preços</h2><button data-closepane>Fechar</button></div><p>Selecione os itens para a lista do mês. Em Editar, informe a quantidade e o preço observado por unidade ou embalagem. Para comparar preços, mantenha o mesmo produto e tamanho.</p><div class="tools"><input id="marketSearch" placeholder="Buscar produto" aria-label="Buscar produto"><select id="marketSector" aria-label="Setor do mercado"><option value="">Todos os setores</option></select><label><input type="checkbox" id="marketPicked"> Só selecionados</label><button id="newItem">Adicionar produto</button><button class="primary" id="marketPNG" type="button">Gerar imagem</button><button id="printList">Imprimir lista</button></div><p id="cartTotal"></p><div class="market-scroll" id="marketList"></div></section><section class="panel hub-area" id="banksPane" hidden><div class="row"><h2>Bancos e compromissos</h2><button data-closepane>Fechar</button></div><label>Período dos bancos<select id="bankScope"><option value="month">Mês selecionado</option><option value="all">Histórico completo</option></select></label><div id="debtSummary" class="debt-strip"></div><div class="row bank-summary-head"><div><div class="section-label">CONTROLE POR INSTITUIÇÃO</div><h2>Bancos e compromissos</h2></div><span class="fine">Valores cadastrados • despesas pendentes</span></div><div id="banks" class="bank-grid"></div><div id="banksGrandTotal" class="banks-grand-total" aria-live="polite"></div><p class="fine">Cartão de crédito: registre as compras/parcelas ou o total da fatura, para não contar a mesma despesa duas vezes. Os valores e juros são informados por você; não há consulta automática aos bancos.</p>
 </section><section class="panel hub-area" id="flows" hidden><div class="row"><h2>Contas e recebimentos</h2><button data-closepane>Fechar</button></div><div class="finances-separation">
 <section class="panel flow-money-panel flow-payable"><div class="section-label">SAÍDAS • CONTAS E PARCELAS</div><h2>Valores a pagar por mês</h2><p class="fine">Valor total, meses restantes, média mensal e vencimentos detalhados, sem receitas misturadas.</p><div id="payablesByMonth"></div></section>
@@ -1430,12 +1430,19 @@ db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(session&&s
   const dateText = d => d.toLocaleDateString('pt-BR');
   let plans = [], plan = null, marks = [], busy = false, pendingPlan = null;
 
-  const pageSize = 100;
   const pageCounts = new Map([[10000,2], [20000,3], [30000,4], [40000,5], [50000,6], [75000,8], [100000,10], [150000,12]]);
-  let page = 0;
 
-  function amounts(target, version = 2) {
-    if (version === 2) {
+  function amounts(target, version, cadence) {
+    if (version === 3 && cadence !== 'day') {
+      const monthly = cadence === 'month';
+      const count = pageCounts.get(target) * (monthly ? 12 : 50);
+      const minimum = monthly ? 200 : 50;
+      const step = monthly ? 25 : 5;
+      const units = (target - minimum * count) / step;
+      const cumulative = n => Math.round(units * n * (n - 1) / (count * (count - 1)));
+      return Array.from({length:count}, (_, i) => minimum + step * (cumulative(i + 1) - cumulative(i)));
+    }
+    if (version >= 2) {
       const pages = pageCounts.get(target);
       const values = [];
       for (let p = 0; p < pages; p++) {
@@ -1467,9 +1474,9 @@ db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(session&&s
   }
 
   function preview() {
-    const values = amounts(Number(get('scTarget').value));
+    const values = amounts(Number(get('scTarget').value), 3, get('scFrequency').value);
     const end = advance(new Date(), get('scFrequency').value, values.length - 1);
-    get('scPreview').textContent = values.length + ' depósitos de ' + currency(Math.min(...values)) + ' a ' + currency(Math.max(...values)) + '. Metade da tabela tem valores de até R$ 20' + '. Começando hoje, previsão para ' + dateText(end) + '.';
+    get('scPreview').textContent = values.length + ' depósitos de ' + currency(Math.min(...values)) + ' a ' + currency(Math.max(...values)) + (get('scFrequency').value === 'day' ? '. Metade dos valores é de até R$ 20' : '') + '. Começando hoje, previsão para ' + dateText(end) + '.';
   }
 
   async function run(work) {
@@ -1483,9 +1490,7 @@ db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(session&&s
   }
 
   async function selectPlan(id) {
-    if (plan?.id !== id) page = 0;
-    plan = null;
-    get('scBoard').hidden = true;
+    if (plan?.id !== id) { plan = null; get('scBoard').hidden = true; }
     if (!id) return;
     const entries = [];
     let cursor = 0;
@@ -1515,7 +1520,7 @@ db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(session&&s
   }
 
   function draw() {
-    const values = amounts(plan.target, plan.grid_version);
+    const values = amounts(plan.target, plan.grid_version, plan.cadence);
     const done = new Set(marks.map(m => m.slot));
     const saved = marks.reduce((s,m) => s + values[m.slot - 1], 0);
     const left = values.length - done.size;
@@ -1532,14 +1537,7 @@ db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(session&&s
     const end = left ? new Date(Math.max(advance(today, plan.cadence, left - 1), afterLast || today)) : last;
     get('scEstimate').textContent = left ? left + ' de ' + values.length + ' depósitos restantes · Previsão ' + dateText(end) + ' · Frequência ' + frequencies[plan.cadence] : 'Meta concluída em ' + dateText(end) + ' · ' + values.length + ' depósitos confirmados';
     get('scDraw').disabled = !left;
-    const pages = Math.ceil(values.length / pageSize);
-    get('scPager').hidden = pages === 1;
-    get('scPage').textContent = 'Página ' + (page + 1) + ' de ' + pages;
-    get('scPrev').disabled = page === 0;
-    get('scNext').disabled = page + 1 === pages;
-    const offset = page * pageSize;
-    get('scGrid').replaceChildren(...values.slice(offset, offset + pageSize).map((value,index) => {
-      const i = offset + index;
+    get('scGrid').replaceChildren(...values.map((value,i) => {
       const tile = document.createElement('button');
       tile.type = 'button';
       tile.dataset.slot = i + 1;
@@ -1553,11 +1551,10 @@ db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(session&&s
 
   async function mark(slot) {
     if (!plan || marks.some(m => m.slot === slot)) return;
-    const value = amounts(plan.target, plan.grid_version)[slot - 1];
+    const value = amounts(plan.target, plan.grid_version, plan.cadence)[slot - 1];
     if (!confirm('Você já depositou ' + currency(value) + ' na conta ' + plan.bank + '? Confirmar marca esse valor definitivamente.')) return;
-    const result = await db.from('personal_savings_marks').insert({plan_id:plan.id, slot});
+    const result = await db.from('personal_savings_marks').insert({plan_id:plan.id, slot, grid_version:plan.grid_version});
     if (result.error && result.error.code !== '23505') throw result.error;
-    page = Math.floor((slot - 1) / pageSize);
     await selectPlan(plan.id);
     get('scStatus').textContent = result.error ? 'Esse depósito já estava confirmado.' : 'Depósito de ' + currency(value) + ' confirmado.';
   }
@@ -1571,7 +1568,7 @@ db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(session&&s
     const bank = get('scBank').value.trim();
     if (!bank) { get('scStatus').textContent = 'Informe a conta de destino.'; return; }
     run(async () => {
-      const fields = {grid_version:2, target:Number(target.value), cadence:get('scFrequency').value, bank};
+      const fields = {grid_version:3, target:Number(target.value), cadence:get('scFrequency').value, bank};
       const key = JSON.stringify(fields);
       if (pendingPlan?.key !== key) pendingPlan = {key, id:crypto.randomUUID()};
       const id = pendingPlan.id;
@@ -1589,11 +1586,9 @@ db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(session&&s
   };
   get('scDraw').onclick = () => {
     const done = new Set(marks.map(m => m.slot));
-    const available = amounts(plan.target, plan.grid_version).map((_,i) => i + 1).filter(slot => !done.has(slot));
+    const available = amounts(plan.target, plan.grid_version, plan.cadence).map((_,i) => i + 1).filter(slot => !done.has(slot));
     if (available.length) run(() => mark(available[Math.floor(Math.random() * available.length)]));
   };
-  get('scPrev').onclick = () => { page--; draw(); };
-  get('scNext').onclick = () => { page++; draw(); };
   window.loadSavingsChallenge = () => run(() => load(get('scPicker').value));
 })();
 
