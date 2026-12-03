@@ -1426,7 +1426,7 @@ db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(session&&s
   const get = id => root.querySelector('#' + id);
   const targets = [10000, 20000, 30000, 40000, 50000, 75000, 100000, 150000];
   const frequencies = {day:'diária', week:'semanal', month:'mensal'};
-  const currency = n => n.toLocaleString('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:0, minimumFractionDigits:0});
+  const currency = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:0, minimumFractionDigits:0}).format;
   const dateText = d => d.toLocaleDateString('pt-BR');
   let plans = [], plan = null, marks = [], busy = false, pendingPlan = null;
 
