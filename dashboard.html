@@ -345,6 +345,7 @@
     /* Esconde a IA flutuante enquanto a aba Loja está ativa.
        Usa visibility/opacity (NÃO display:none) para não tirar o widget do layout —
        remover e reinserir um position:fixed quebra a âncora dele e o faz rolar com a página. */
+    body.loja-ativa .rde-messages { display:none !important; }
     body.loja-ativa #ez-fab,
     body.loja-ativa #ez-panel { opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
     .cart-badge { position:absolute; top:-4px; right:-4px; width:20px; height:20px; border-radius:50%; background:#f43f5e; color:#fff; font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center; border:2px solid #020d1a; }
@@ -3941,8 +3942,10 @@ window.checkoutCart = function(metodo) {
 
   if (!temAulao && !storePricesReady) { alert("Não foi possível carregar os preços. Atualize a página."); return; }
   var finalTotal = calc.total;
-  var review = cart.map(c=>c.label+" · "+(c.tipo==="aulao" ? "Aula em vídeo" : storeItemDetails(c.key))+(c.comboName?" · Combo "+c.comboName:"")).join("\n");
-  if (!window.confirm("Confira sua compra\n\n"+review+"\n\nTotal: "+formatPrice(finalTotal)+"\nContinuar para "+(metodo==="card"?"cartão":"PIX")+"?")) return;
+  if (metodo === "card") {
+    var review = cart.map(c=>c.label+" · "+(c.tipo==="aulao" ? "Aula em vídeo" : storeItemDetails(c.key))+(c.comboName?" · Combo "+c.comboName:"")).join("\n");
+    if (!window.confirm("Confira sua compra\n\n"+review+"\n\nTotal: "+formatPrice(finalTotal)+"\nContinuar para cartão?")) return;
+  }
   var checkoutMeta = {
     items: checkoutPayloadItems(),
     coupon_code: calc.coupon > 0 ? cupomAtivo.codigo : null,
